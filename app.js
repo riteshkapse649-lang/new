@@ -1,5 +1,6 @@
 const express = require("express")
 const mongoose = require("mongoose")
+const cors = require("cors")
 require('dns').setServers(['8.8.8.8', '1.1.1.1']);//imp
 require("dotenv/config")
 const app = express()
@@ -12,6 +13,7 @@ app.get("/",(req,res) =>{
     res.send("home")
 })
 app.use("/api/student",studentRoute)
+app.use(cors())
 
 app.listen(5000)
 
