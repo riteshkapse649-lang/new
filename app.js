@@ -8,12 +8,13 @@ const studentRoute = require("./routes/studentRoutes")
 
 
 app.use(express.json())
+app.use(cors())
 
 app.get("/",(req,res) =>{
     res.send("home")
 })
 app.use("/api/student",studentRoute)
-app.use(cors())
+
 
 app.listen(5000)
 
